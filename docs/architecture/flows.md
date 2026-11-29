@@ -1,5 +1,7 @@
 # User and transaction flows
 
+[MediMantra](../../README.md) · [Documentation](../README.md) · Architecture
+
 Sections 1 to 13 follow every journey through the screens, by role, with failure paths.
 Sections 14 to 18 go a level down, to the transaction rules behind voice confirmation,
 prescription publication, Graph RAG, booking and urgent help.

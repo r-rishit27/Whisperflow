@@ -1,5 +1,7 @@
 # Product requirements
 
+[MediMantra](../../README.md) · [Documentation](../README.md) · Product
+
 ## Problem and intended outcome
 
 Between appointments, an older adult may have to remember whether they took a tablet, when a symptom started, or what the doctor said last time. In Lucknow, a patient can look at a pill strip after dinner and still be unsure. Calling her son in another city helps them talk through it, but neither has a reliable record. MediMantra gives the patient a way to check, remember, and reach help in their own language. The family can see the portions the patient chooses to share.

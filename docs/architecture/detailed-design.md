@@ -1,5 +1,7 @@
 # Low-level design
 
+[MediMantra](../../README.md) · [Documentation](../README.md) · Architecture
+
 ## 1. Module map and request path
 
 | Module | Responsibilities |

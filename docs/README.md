@@ -4,6 +4,24 @@ One set of documents describing the application as it is built and deployed toda
 Start with the [project README](../README.md) for the live link, the screenshots and a
 short tour; come here for the design in depth.
 
+```
+docs/
+├── README.md              this index
+├── product/
+│   ├── overview.md        the problem, users, scope and requirements
+│   ├── status.md          what is built, where it lives, verification results
+│   └── changelog.md       the "Glass" revamp: decisions, mapping, demo data
+├── architecture/
+│   ├── overview.md        high-level design
+│   ├── detailed-design.md low-level design
+│   └── flows.md           user journeys, then the transaction rules behind them
+├── operations/
+│   ├── delivery.md        build stages, rollout, runbooks
+│   ├── twilio.md          calling through Twilio
+│   └── amazon-connect.md  calling through Amazon Connect
+└── screenshots/app/       the frames used in the project README
+```
+
 ## Product
 
 | Document | What it covers |

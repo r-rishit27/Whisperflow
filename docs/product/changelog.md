@@ -1,5 +1,7 @@
 # Plan (v3 revamp)
 
+[MediMantra](../../README.md) · [Documentation](../README.md) · Product
+
 Status, 29 November 2026: phases 1 to 5 are implemented. See [Verification results](#verification-results) at the end.
 
 ## Decisions

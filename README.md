@@ -26,7 +26,7 @@ patient approved for that visit. Help is always one tap away.
 - [The problem](#the-problem) · [What it does](#what-it-does)
 - [The app, screen by screen](#the-app-screen-by-screen) — [patient](#patient-a-day-in-the-app), [family](#family-read-only-and-scoped), [clinician](#clinician-only-the-approved-packet), [languages](#every-screen-in-three-languages)
 - [Tech stack](#tech-stack) · [High-level design](#high-level-design) · [How a request flows](#how-a-request-flows)
-- [Security and consent model](#security-and-consent-model) · [Folder structure](#folder-structure)
+- [Security and consent model](#security-and-consent-model) · [Documentation](#documentation) · [Folder structure](#folder-structure)
 - [Run it locally](#run-it-locally) · [Deployment](#deployment) · [Testing](#testing-and-verification)
 - [About the screenshots](#about-the-screenshots)
 - [MediMantra and Wispr Flow](#medimantra-and-wispr-flow) · [Limits](#limits)
@@ -208,12 +208,7 @@ HTTP-only, and the API's `Origin` check sees the site itself.
 | Family people / person | `/`, `/people/[id]` | `/v2/today`, `/v2/health/summary`, `/v2/notes` with `patient_id` | — (read-only role) |
 | Clinician visits / prep | `/clinician`, `/clinician/visits/[id]` | `/v2/clinician/visits`, `/v2/visits/{id}/packet` | — |
 
-Full documents, indexed in **[docs/](docs/README.md)**: **[high-level
-design](docs/architecture/overview.md)** · **[low-level
-design](docs/architecture/detailed-design.md)** · **[user and transaction
-flows](docs/architecture/flows.md)** · **[product
-overview](docs/product/overview.md)** · **[status](docs/product/status.md)** ·
-**[delivery and operations](docs/operations/delivery.md)**
+The full design is in [docs/](docs/README.md) — see [Documentation](#documentation) below.
 
 ## How a request flows
 
@@ -312,6 +307,24 @@ sequenceDiagram
   only.
 - **No secret reaches the browser.** The OpenAI key lives in the API process, and CI fails if
   any `.env` file is ever committed.
+
+## Documentation
+
+Everything below lives in [`docs/`](docs/README.md), one document per subject, grouped by
+category. There is no second copy of any of it: the design is described once, for the
+application as it is deployed today.
+
+| | Document | What it covers |
+| --- | --- | --- |
+| **Product** | [Overview](docs/product/overview.md) | The problem, the users and their settings, scope and non-goals, and the product requirements |
+| | [Status](docs/product/status.md) | What is built, which module each capability lives in, and the test and live verification results |
+| | [Changelog](docs/product/changelog.md) | The work breakdown for the current "Glass" revamp: decisions, screen-by-screen mapping, demo data and verification |
+| **Architecture** | [High-level design](docs/architecture/overview.md) | Context and containers, the screen-to-API map, backend modules, the consent model, the design system, deployment, service and trust boundaries, and the capacity plan |
+| | [Low-level design](docs/architecture/detailed-design.md) | Module map and request path, backend and frontend class diagrams, the data model, the API contract, the reading parser, state machines, the rules for state changes and retries, caching and request limits, and error codes |
+| | [User and transaction flows](docs/architecture/flows.md) | Sections 1–13 follow every journey through the screens by role, with failure paths; sections 14–18 go a level down, to the transaction rules behind them |
+| **Operations** | [Delivery and operations](docs/operations/delivery.md) | Build stages and exit criteria, data pipelines, rollout, verification and runbooks |
+| | [Calling through Twilio](docs/operations/twilio.md) | Browser calls with no phone, and alert calls through Twilio: setup, security and troubleshooting |
+| | [Calling through Amazon Connect](docs/operations/amazon-connect.md) | The same through Amazon Connect: flows, IAM and setup steps |
 
 ## Folder structure
 

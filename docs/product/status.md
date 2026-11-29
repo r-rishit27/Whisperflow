@@ -1,5 +1,7 @@
 # Implementation status
 
+[MediMantra](../../README.md) · [Documentation](../README.md) · Product
+
 Status as of 29 November 2026: delivery stages 0–3 from the [delivery plan](../operations/delivery.md) are built on the `feature/medimantra` branch. Stage 4, the connected pilot, still needs the approvals and real providers the plan lists. Everything runs on fictional patients and simulated consultation, call and notification providers.
 
 ## Where each part of the design lives

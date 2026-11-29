@@ -1,5 +1,7 @@
 # High-level design
 
+[MediMantra](../../README.md) · [Documentation](../README.md) · Architecture
+
 ## 1. Context
 
 ```mermaid
@@ -134,7 +136,7 @@ flowchart TB
 
 ## 7. Deployment
 
-The migration adds tables and columns and is idempotent (see the [data model](detailed-design.md#3-data-model)). Amplify rebuilds the frontend on push. On EC2, run `migrate`, then `python -m medimantra.demo --reset` to load the demo data. Fonts are self-hosted at build time by `next/font`, so the page makes no runtime request to Google.
+The migration adds tables and columns and is idempotent (see the [data model](detailed-design.md#4-data-model)). Amplify rebuilds the frontend on push. On EC2, run `migrate`, then `python -m medimantra.demo --reset` to load the demo data. Fonts are self-hosted at build time by `next/font`, so the page makes no runtime request to Google.
 
 ## 8. Service boundaries
 

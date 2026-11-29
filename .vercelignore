@@ -5,3 +5,5 @@
 .next
 node_modules
 *.tsbuildinfo
+backend/.venv
+__pycache__

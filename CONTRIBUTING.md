@@ -18,3 +18,4 @@ Add Supabase client initialization
 
 - Make sure CI passes.
 - Never commit `.env`, API keys, or audio files containing real recordings.
+

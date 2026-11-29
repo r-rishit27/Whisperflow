@@ -336,7 +336,10 @@ sequenceDiagram
 │   ├── migrations/             # schema, RLS policies, AGE graph — idempotent
 │   ├── tests/                  # acceptance suite against real Postgres + Redis
 │   └── scripts/                # live speech verification, load benchmark
-├── infra/                      # docker compose: Postgres (AGE + pgvector), Redis, API, worker
+├── docker-compose.yml          # the whole backend: db · redis · migrate · api · worker
+├── .env.example                # every variable, for both the containers and the web app
+├── infra/                      # postgres/: the AGE + pgvector image the compose files build
+│                               # docker-compose.yml: the older per-service dev stack
 ├── deploy/ec2/                 # production compose + Caddy (automatic HTTPS)
 ├── amplify.yml                 # AWS Amplify build (Next.js SSR)
 └── docs/
@@ -347,33 +350,94 @@ sequenceDiagram
 
 ## Run it locally
 
-You need Docker, [uv](https://docs.astral.sh/uv/), Node 22, and — for real voice and photos —
-an OpenAI API key.
+You need **Docker** and **Node 22**. For real voice and prescription photos you also need an
+OpenAI API key — without one, set `MM_MODEL_PROVIDER=fake` and the whole app runs offline on
+deterministic stubs.
+
+### 1. Configure
 
 ```bash
-# 1. PostgreSQL 16 with Apache AGE + pgvector, and Redis
-cd infra && docker compose up -d --build && cd ..
+cp .env.example .env
+```
 
-# 2. Backend: configure, migrate (creates the roles), publish the guide graph, seed the demo
-cd backend
-cp .env.example .env            # set OPENAI_API_KEY, or MM_MODEL_PROVIDER=fake to run offline
-uv sync
-uv run python -m medimantra.migrate
-uv run python -m medimantra.retrieval.publish
-uv run python -m medimantra.demo --reset        # demo patients, family and clinicians
-uv run uvicorn medimantra.main:app --port 8000  # API
-uv run python -m medimantra.workers.runner      # worker, in a second terminal
-cd ..
+[`.env.example`](.env.example) is the single configuration file for both the backend containers
+and the web app, and it documents every variable. Before the first run, set:
 
-# 3. Web UI
-cp .env.example .env            # API_ORIGIN=http://localhost:8000
+| Variable | What to put there |
+| --- | --- |
+| `OWNER_DB_PASSWORD`, `API_DB_PASSWORD`, `WORKER_DB_PASSWORD`, `RETRIEVAL_DB_PASSWORD` | Four distinct passwords — one per database role. Generate them with `openssl rand -hex 24`. Compose refuses to start while they are unset. |
+| `OPENAI_API_KEY` | Your key — or leave it and set `MM_MODEL_PROVIDER=fake` and `MM_EMBEDDING_PROVIDER=hash` to run with no key at all. |
+| `API_ORIGIN` | `http://localhost:8000` — where Next.js proxies `/v2/*` and `/dev-idp/*`. Read at **build** time. |
+| `MM_PUBLIC_ORIGIN` | `http://localhost:3000`, exactly as the browser sees it. |
+
+Never commit the filled `.env`; CI fails the build if one is ever tracked.
+
+### 2. Start the backend
+
+```bash
+docker compose up -d --build
+```
+
+[`docker-compose.yml`](docker-compose.yml) at the repository root brings up the whole backend in
+dependency order, and is the only command you need:
+
+| Service | What it does |
+| --- | --- |
+| `db` | PostgreSQL 16 built with Apache AGE and pgvector |
+| `redis` | Redis 7 for rate limits, one-time codes and the TTS cache |
+| `migrate` | One-shot: provisions the `mm_api` / `mm_worker` / `mm_retrieval` roles, applies every migration and RLS policy, seeds the reference doctors and slots, then exits |
+| `api` | FastAPI on `127.0.0.1:8000`, started only after `migrate` succeeds |
+| `worker` | The outbox worker: reminders, booking, extraction, help dispatch |
+
+Then load the fictional patients, family members and clinicians, and publish the guide graph
+that answers *"How do I…?"*:
+
+```bash
+docker compose run --rm --no-deps migrate python -m medimantra.demo --reset
+docker compose run --rm --no-deps migrate python -m medimantra.retrieval.publish
+```
+
+### 3. Start the web app
+
+The Next.js app runs on the host, not in Compose:
+
+```bash
 npm install && npm run dev      # http://localhost:3000
 ```
 
-Sign in with any demo account, or any email address — the identity emulator issues tokens for
-fictional users only. To run the API and worker in containers too, use
-`docker compose --profile app up -d --build` in `infra/`.
-Interactive API reference: <http://localhost:8000/v2/docs>.
+Open <http://localhost:3000>, and sign in with any demo account from the **Demo accounts**
+panel — or any email address at all, since the identity emulator issues tokens for fictional
+users only. The interactive API reference is at <http://localhost:8000/v2/docs>.
+
+### Useful extras
+
+```bash
+docker compose logs -f api worker     # follow the API and worker
+docker compose ps                     # health of every service
+docker compose down                   # stop; add -v to also drop the database volume
+docker compose --profile caddy up -d  # add automatic HTTPS on 80/443 (needs API_DOMAIN)
+```
+
+On a small host such as a `t2.micro`, set `API_WORKERS=1`, `PG_SHARED_BUFFERS=64MB` and
+`PG_MAX_CONNECTIONS=40` in `.env`.
+
+<details>
+<summary>Running the API outside Docker (for backend development)</summary>
+
+Keep `db` and `redis` in Compose and run the Python directly with
+[uv](https://docs.astral.sh/uv/). The `MM_*_DATABASE_URL` values already in `.env` point at the
+Compose database on `localhost:${DB_PORT}`:
+
+```bash
+docker compose up -d db redis
+cd backend
+uv sync
+uv run python -m medimantra.migrate
+uv run uvicorn medimantra.main:app --port 8000      # API
+uv run python -m medimantra.workers.runner          # worker, in a second terminal
+```
+
+</details>
 
 ## Deployment
 

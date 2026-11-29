@@ -19,7 +19,7 @@ patient approved for that visit. Help is always one tap away.
 > user — five patients, two family members, four clinicians. Every profile is seeded with
 > real schedules, notes, vitals and visits, so each screen below has data behind it.
 
-<img src="docs/screenshots/v3/signin.png" width="100%" alt="MediMantra sign-in: mobile number, Say your number, and a language picker for English, हिन्दी and తెలుగు">
+<img src="docs/screenshots/app/signin.png" width="100%" alt="MediMantra sign-in: mobile number, Say your number, and a language picker for English, हिन्दी and తెలుగు">
 
 ## Contents
 
@@ -69,47 +69,47 @@ see [About the screenshots](#about-the-screenshots).
 
 | | |
 | --- | --- |
-| <img src="docs/screenshots/v3/signin.png" width="440" alt="Sign in with a mobile number or by saying it"> | <img src="docs/screenshots/v3/signin-profiles.png" width="440" alt="Demo accounts grouped into patients, family and clinicians"> |
+| <img src="docs/screenshots/app/signin.png" width="440" alt="Sign in with a mobile number or by saying it"> | <img src="docs/screenshots/app/signin-profiles.png" width="440" alt="Demo accounts grouped into patients, family and clinicians"> |
 | **Phone-first sign-in.** A mobile number and a one-time code, or *Say your number* using the browser's own speech recognition. Email sign-in stays for family invitations, which arrive by email. | **Demo accounts** group the fictional users by role, so a visitor can land in any of the three experiences in one tap. |
 
 ### Patient: a day in the app
 
 | | |
 | --- | --- |
-| <img src="docs/screenshots/v3/patient-home.png" width="440" alt="Home: next medicine, Need help, Ask MediMantra"> | <img src="docs/screenshots/v3/patient-today.png" width="440" alt="Today: each dose as Recorded, Due or No entry yet"> |
+| <img src="docs/screenshots/app/patient-home.png" width="440" alt="Home: next medicine, Need help, Ask MediMantra"> | <img src="docs/screenshots/app/patient-today.png" width="440" alt="Today: each dose as Recorded, Due or No entry yet"> |
 | **Home** — the next medicine with its exact time and food rule, a help card, and the mic as the largest target on the screen. | **Today** — every dose with an honest status. Take, Skip, Undo. |
-| <img src="docs/screenshots/v3/patient-voice.png" width="440" alt="Tap to speak"> | <img src="docs/screenshots/v3/patient-health.png" width="440" alt="Health dashboard: adherence ring, notes and vitals"> |
+| <img src="docs/screenshots/app/patient-voice.png" width="440" alt="Tap to speak"> | <img src="docs/screenshots/app/patient-health.png" width="440" alt="Health dashboard: adherence ring, notes and vitals"> |
 | **Tap to speak** — ask a question or record a dose out loud; the reply arrives as text first and is spoken separately, with Replay. | **Health dashboard** — 7-day adherence, full days, notes this week, latest readings. |
-| <img src="docs/screenshots/v3/patient-vitals.png" width="440" alt="Vitals: BP, sugar, pulse and weight with target bands"> | <img src="docs/screenshots/v3/patient-notes.png" width="440" alt="Dated health notes with extracted details"> |
+| <img src="docs/screenshots/app/patient-vitals.png" width="440" alt="Vitals: BP, sugar, pulse and weight with target bands"> | <img src="docs/screenshots/app/patient-notes.png" width="440" alt="Dated health notes with extracted details"> |
 | **Vitals** — readings by voice, by typing, or lifted out of a note; every chart has a table under it. | **Notes** — dated, searchable, and labelled with who they are shared with, from real grant state. |
-| <img src="docs/screenshots/v3/patient-setup.png" width="440" alt="Add prescription: editable cards from a photo"> | <img src="docs/screenshots/v3/patient-doctor.png" width="440" alt="Doctor visit: pick a slot and preview what is shared"> |
+| <img src="docs/screenshots/app/patient-setup.png" width="440" alt="Add prescription: editable cards from a photo"> | <img src="docs/screenshots/app/patient-doctor.png" width="440" alt="Doctor visit: pick a slot and preview what is shared"> |
 | **Add prescription** — a photo becomes editable cards; uncertain fields are highlighted and nothing publishes until approved. | **Doctor visit** — request a slot, preview the exact packet, then book. |
-| <img src="docs/screenshots/v3/patient-family.png" width="440" alt="Family sharing: invitations and per-scope grants"> | <img src="docs/screenshots/v3/patient-help.png" width="440" alt="Get help: direct call and automatic contact"> |
+| <img src="docs/screenshots/app/patient-family.png" width="440" alt="Family sharing: invitations and per-scope grants"> | <img src="docs/screenshots/app/patient-help.png" width="440" alt="Get help: direct call and automatic contact"> |
 | **Family sharing** — invite by email, pick scopes, revoke at any time. | **Get help** — a direct call always available; automatic contact names the recipient and can be cancelled. |
-| <img src="docs/screenshots/v3/patient-settings.png" width="440" alt="Settings: language, text size, voice speed, help contacts"> | <img src="docs/screenshots/v3/patient-vitals-diabetes.png" width="440" alt="Vitals for a patient tracking blood sugar"> |
+| <img src="docs/screenshots/app/patient-settings.png" width="440" alt="Settings: language, text size, voice speed, help contacts"> | <img src="docs/screenshots/app/patient-vitals-diabetes.png" width="440" alt="Vitals for a patient tracking blood sugar"> |
 | **Settings** — language, text size (Large → Largest), voice speed, reduced motion, help contacts. | **A different patient, a different chart** — Ramesh Gupta tracks blood sugar rather than blood pressure. |
 
 ### Family: read-only and scoped
 
 | | |
 | --- | --- |
-| <img src="docs/screenshots/v3/family-people.png" width="440" alt="Family home: the people who share with you"> | <img src="docs/screenshots/v3/family-person.png" width="440" alt="A family member's read-only view of one patient"> |
+| <img src="docs/screenshots/app/family-people.png" width="440" alt="Family home: the people who share with you"> | <img src="docs/screenshots/app/family-person.png" width="440" alt="A family member's read-only view of one patient"> |
 | **People** — everyone who has granted this family member access. | **One person** — counts, last refresh, 7-day history and only the shared scopes. No write control exists on these screens, and none exists in the API for this role either. |
 
 ### Clinician: only the approved packet
 
 | | |
 | --- | --- |
-| <img src="docs/screenshots/v3/clinician-visits.png" width="440" alt="Clinician day: appointment requests and calendar"> | <img src="docs/screenshots/v3/clinician-visit-prep.png" width="440" alt="Visit prep: medicines, home readings, start call"> |
+| <img src="docs/screenshots/app/clinician-visits.png" width="440" alt="Clinician day: appointment requests and calendar"> | <img src="docs/screenshots/app/clinician-visit-prep.png" width="440" alt="Visit prep: medicines, home readings, start call"> |
 | **Your visits** — requests waiting for approval and the clinic calendar, with patient age and shared-record count. | **Visit prep** — *"only records they approved"*: medicines over 7 days, patient-reported home readings, and the call button. Nothing the patient did not tick is reachable. |
 
 ### Every screen in three languages
 
 | | |
 | --- | --- |
-| <img src="docs/screenshots/v3/patient-home-hindi.png" width="440" alt="Home in Hindi"> | <img src="docs/screenshots/v3/patient-today-hindi.png" width="440" alt="Today in Hindi"> |
+| <img src="docs/screenshots/app/patient-home-hindi.png" width="440" alt="Home in Hindi"> | <img src="docs/screenshots/app/patient-today-hindi.png" width="440" alt="Today in Hindi"> |
 | **हिन्दी** — Home | **हिन्दी** — Today |
-| <img src="docs/screenshots/v3/patient-home-telugu.png" width="440" alt="Home in Telugu"> | <img src="docs/screenshots/v3/patient-help-telugu.png" width="440" alt="Get help in Telugu"> |
+| <img src="docs/screenshots/app/patient-home-telugu.png" width="440" alt="Home in Telugu"> | <img src="docs/screenshots/app/patient-help-telugu.png" width="440" alt="Get help in Telugu"> |
 | **తెలుగు** — Home | **తెలుగు** — Get help |
 
 The reply is always in the patient's language. The speech-to-text language is a *hint*, not a
@@ -208,9 +208,12 @@ HTTP-only, and the API's `Origin` check sees the site itself.
 | Family people / person | `/`, `/people/[id]` | `/v2/today`, `/v2/health/summary`, `/v2/notes` with `patient_id` | — (read-only role) |
 | Clinician visits / prep | `/clinician`, `/clinician/visits/[id]` | `/v2/clinician/visits`, `/v2/visits/{id}/packet` | — |
 
-Full documents: **[v2 HLD](docs/revamp/hld.md)** · **[v2 LLD](docs/revamp/lld.md)** ·
-**[v3 HLD](docs/v3/hld.md)** · **[v3 LLD](docs/v3/lld.md)** · **[user flows](docs/v3/flows.md)** ·
-**[plan](docs/v3/plan.md)**
+Full documents, indexed in **[docs/](docs/README.md)**: **[high-level
+design](docs/architecture/overview.md)** · **[low-level
+design](docs/architecture/detailed-design.md)** · **[user and transaction
+flows](docs/architecture/flows.md)** · **[product
+overview](docs/product/overview.md)** · **[status](docs/product/status.md)** ·
+**[delivery and operations](docs/operations/delivery.md)**
 
 ## How a request flows
 
@@ -228,7 +231,7 @@ sequenceDiagram
     UI->>API: POST /v2/voice/turns (audio)
     API->>AI: transcribe (language is a hint, not a constraint)
     AI-->>API: transcript
-    API->>API: rules first; otherwise a strict-schema decision
+    API->>API: rules first, else a strict-schema decision
     API->>PG: resolve IDs inside this patient's scope only
     API-->>UI: proposal: "Amlodipine 5 mg, 8:00 am. Shall I record it?"
     UI-->>K: text first, then spoken, with Replay
@@ -342,10 +345,11 @@ sequenceDiagram
 │                               # docker-compose.yml: the older per-service dev stack
 ├── deploy/ec2/                 # production compose + Caddy (automatic HTTPS)
 ├── amplify.yml                 # AWS Amplify build (Next.js SSR)
-└── docs/
-    ├── revamp/                 # v2: PRD, HLD, LLD, flows, delivery plan, status
-    ├── v3/                     # v3 "Glass": HLD, LLD, flows, plan, Twilio, Amazon Connect
-    └── screenshots/v3/         # the frames in this README (generated)
+└── docs/                       # README.md indexes everything below
+    ├── product/                # overview (requirements) · status · changelog
+    ├── architecture/           # overview (HLD) · detailed-design (LLD) · flows
+    ├── operations/             # delivery · twilio · amazon-connect
+    └── screenshots/app/        # the frames in this README
 ```
 
 ## Run it locally
@@ -477,7 +481,7 @@ any `.env` file is committed**.
 
 ## About the screenshots
 
-Every frame in [`docs/screenshots/v3/`](docs/screenshots/v3/) is the **live deployment**, not a
+Every frame in [`docs/screenshots/app/`](docs/screenshots/app/) is the **live deployment**, not a
 mock-up — captured from a real browser signed in through the **Demo accounts** panel, one
 session per profile, so the family and clinician frames show exactly what those roles can
 reach. All frames are 1440 × 900 landscape: MediMantra is a responsive web app and the README

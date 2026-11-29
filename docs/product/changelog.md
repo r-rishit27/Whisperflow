@@ -78,7 +78,7 @@ Every new string gets English, Hindi and Telugu text in `lib/i18n.ts`.
 - [x] `npm run typecheck`, `npm run lint`, `npm run build`
 - [x] `cd backend && .venv/bin/pytest` against the Docker stack (`infra/docker-compose.yml`)
 - [x] Run the app with demo data and walk every screen at 1440 px and 390 px, in English and Hindi, in light and dark, and at Largest text
-- [x] Update the README screenshots list and [implementation status](../revamp/implementation.md)
+- [x] Update the README screenshots list and [implementation status](status.md)
 
 ## Risks
 
@@ -106,7 +106,7 @@ Changes from the original plan, made during the build:
 - Get help starts its countdown only after the explicit "Get help" tap on Home (`/help?start=1`). Opening `/help` any other way, for example from a voice command, shows a start button. "Call now" cancels the relay and dials directly, so the contact is not called twice.
 - The family view does not show the grant's relationship ("Son" is written from the patient's side), and it has no "Call Kamala" button because no patient phone number is stored.
 - The 7-day dose history moved from Today to the Health dashboard, as in the design.
-- **Relay calls:** "Call Ravi, I'm having a diabetes issue." The patient confirms, Twilio calls the contact and speaks the message, and the contact's spoken reply is stored and shown as on the way, getting ready, will call or can't come. See [twilio.md](twilio.md).
+- **Relay calls:** "Call Ravi, I'm having a diabetes issue." The patient confirms, Twilio calls the contact and speaks the message, and the contact's spoken reply is stored and shown as on the way, getting ready, will call or can't come. See [twilio.md](../operations/twilio.md).
 - "Tap to speak" opens a voice pop-up over the current screen (a modal dialog) instead of going to `/voice`. Listening starts at once, and a confirmed save refreshes the screen underneath. Ask MediMantra on Home, "Say a note" and "Say a reading" open the same pop-up. `/voice` stays as a full page for direct links.
 - The packet a patient approved is a snapshot, so the "What the doctor will see" ticks are read-only and the patient can withdraw the packet with "Stop sharing". To change what is shared, the patient changes the visit time and books again.
 

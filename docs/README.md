@@ -19,6 +19,7 @@ docs/
 │   ├── delivery.md        build stages, rollout, runbooks
 │   ├── twilio.md          calling through Twilio
 │   └── amazon-connect.md  calling through Amazon Connect
+├── diagrams/              the one-page system design
 └── screenshots/app/       the frames used in the project README
 ```
 
@@ -46,7 +47,11 @@ docs/
 | [Calling through Twilio](operations/twilio.md) | Browser calls with no phone, and alert calls through Twilio: setup, security and troubleshooting |
 | [Calling through Amazon Connect](operations/amazon-connect.md) | The same through Amazon Connect: flows, IAM and setup steps |
 
-## Screenshots
+## Diagrams and screenshots
+
+[`diagrams/system-design.png`](diagrams/system-design.png) is the one-page system design shown
+in the project README. The diagrams inside the documents are Mermaid, so they stay editable and
+render on GitHub.
 
 [`screenshots/app/`](screenshots/app/) holds the frames used in the project README — the live
 deployment, 1440 × 900, one browser session per sign-in profile.

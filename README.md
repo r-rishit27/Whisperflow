@@ -8,6 +8,7 @@ patient approved for that visit. Help is always one tap away.
 
 <p>
   <a href="https://main.d1dbr0fu016pbg.amplifyapp.com/signin"><img alt="Live demo" src="https://img.shields.io/badge/Live%20demo-MediMantra-9C3560?style=for-the-badge"></a>
+  <a href="https://youtu.be/sEiH3oKaxE0"><img alt="Watch the demo" src="https://img.shields.io/badge/Watch%20the%20demo-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white"></a>
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-000?style=for-the-badge&logo=nextdotjs">
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-Python%203.12-009688?style=for-the-badge&logo=fastapi">
   <img alt="PostgreSQL 16" src="https://img.shields.io/badge/PostgreSQL%2016-AGE%20%2B%20pgvector-336791?style=for-the-badge&logo=postgresql">
@@ -18,6 +19,11 @@ patient approved for that visit. Help is always one tap away.
 > No account needed. Open **Demo accounts** on the sign-in card and tap any fictional
 > user — five patients, two family members, four clinicians. Every profile is seeded with
 > real schedules, notes, vitals and visits, so each screen below has data behind it.
+>
+> ### 🎥 Watch the demo: **<https://youtu.be/sEiH3oKaxE0>**
+>
+> A walkthrough of the app: speaking to record a dose, the confirmation before anything is
+> saved, what a family member sees, and what a doctor sees.
 
 <img src="docs/screenshots/app/signin.png" width="100%" alt="MediMantra sign-in: mobile number, Say your number, and a language picker for English, हिन्दी and తెలుగు">
 
@@ -133,6 +139,19 @@ constraint, so code-mixed Hindi–English ("Hinglish") still works.
 | **Tooling** | uv, ruff, pytest, ESLint, GitHub Actions | |
 
 ## High-level design
+
+The whole system on one page — who uses it, what runs where, and what it talks to:
+
+<img src="docs/diagrams/system-design.png" width="100%" alt="One-page system design: patient, family and clinician above a Next.js 16 web app; a Python FastAPI modular monolith with identity, schedules, notes, vitals, voice, family access, visits, help, Graph RAG and webhooks; PostgreSQL 16 with row-level security, Redis and Python workers below; OpenAI, Twilio Voice, consultation and notification adapters and the identity provider alongside">
+
+The three things that shape every decision below:
+
+- **Thin client.** The browser renders and records. It holds no key, and no authorization
+  logic lives in it.
+- **Strict API.** One transaction per request, one audit row per write, and the model may only
+  *propose* — Python resolves every ID.
+- **Policy in the database.** Row-level security denies by default, and none of the three
+  runtime roles owns a table or can bypass it.
 
 ### Context
 
@@ -362,6 +381,7 @@ application as it is deployed today.
     ├── product/                # overview (requirements) · status · changelog
     ├── architecture/           # overview (HLD) · detailed-design (LLD) · flows
     ├── operations/             # delivery · twilio · amazon-connect
+    ├── diagrams/               # the one-page system design
     └── screenshots/app/        # the frames in this README
 ```
 

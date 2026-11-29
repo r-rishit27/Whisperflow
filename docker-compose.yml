@@ -1,0 +1,103 @@
+# MediMantra: the whole backend from the repository root.
+#
+#   cp .env.example .env        # fill in the passwords and keys
+#   docker compose up -d --build
+#
+# Services: PostgreSQL (AGE + pgvector), Redis, a one-shot migrate (roles,
+# migrations, policies, reference doctors and slots), the API on
+# 127.0.0.1:8000 and the outbox worker. The Next.js web app runs separately
+# (`npm run dev` or Amplify) and proxies /v2/* to API_ORIGIN.
+#
+# Demo accounts (identity emulator only, MM_ENV other than production):
+#   docker compose run --rm --no-deps migrate python -m medimantra.demo
+# Add `--profile caddy` for automatic HTTPS on 80/443 (needs API_DOMAIN).
+name: medimantra
+services:
+  db:
+    build: ./infra/postgres
+    image: medimantra/postgres-age-vector:16
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=age
+      - -c
+      - shared_buffers=${PG_SHARED_BUFFERS:-128MB}
+      - -c
+      - max_connections=${PG_MAX_CONNECTIONS:-60}
+    environment:
+      POSTGRES_USER: mm_owner
+      POSTGRES_PASSWORD: ${OWNER_DB_PASSWORD:?set OWNER_DB_PASSWORD in .env}
+      POSTGRES_DB: medimantra
+    # Local tools only; remove the port on a shared host.
+    ports: ["127.0.0.1:${DB_PORT:-55442}:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mm_owner -d medimantra"]
+      interval: 3s
+      retries: 40
+    volumes: [dbdata:/var/lib/postgresql/data]
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    ports: ["127.0.0.1:${REDIS_PORT:-56379}:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 40
+    restart: unless-stopped
+
+  # One-shot: provision roles, apply migrations and policies, seed doctors.
+  migrate:
+    build: ./backend
+    image: medimantra/api:latest
+    command: ["python", "-m", "medimantra.migrate", "--yes"]
+    env_file: .env
+    environment: &dburls
+      MM_OWNER_DATABASE_URL: postgresql://mm_owner:${OWNER_DB_PASSWORD}@db:5432/medimantra
+      MM_API_DATABASE_URL: postgresql://mm_api:${API_DB_PASSWORD:?set API_DB_PASSWORD in .env}@db:5432/medimantra
+      MM_WORKER_DATABASE_URL: postgresql://mm_worker:${WORKER_DB_PASSWORD:?set WORKER_DB_PASSWORD in .env}@db:5432/medimantra
+      MM_RETRIEVAL_DATABASE_URL: postgresql://mm_retrieval:${RETRIEVAL_DB_PASSWORD:?set RETRIEVAL_DB_PASSWORD in .env}@db:5432/medimantra
+      MM_REDIS_URL: redis://redis:6379/0
+    depends_on:
+      db: {condition: service_healthy}
+    restart: "no"
+
+  api:
+    image: medimantra/api:latest
+    command: ["uvicorn", "medimantra.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--workers", "${API_WORKERS:-2}", "--no-access-log"]
+    env_file: .env
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    environment:
+      <<: *dburls
+      FORWARDED_ALLOW_IPS: "*"
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+
+  worker:
+    image: medimantra/api:latest
+    command: ["python", "-m", "medimantra.workers.runner"]
+    env_file: .env
+    environment: *dburls
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+
+  caddy:
+    profiles: ["caddy"]
+    image: caddy:2.8-alpine
+    environment:
+      API_DOMAIN: ${API_DOMAIN:-localhost}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/ec2/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    depends_on: [api]
+    restart: unless-stopped
+
+volumes:
+  dbdata:
+  caddydata:

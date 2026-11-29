@@ -38,8 +38,6 @@ Indexes cover patient and local date for occurrences, patient and observation da
 
 ### Core relationships
 
-[Open the rendered data relationships SVG](diagrams/core-data-relationships.svg)
-
 ```mermaid
 erDiagram
     ACCOUNT ||--o| PATIENT_PROFILE : has

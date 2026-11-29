@@ -13,8 +13,6 @@ Reference baseline: [Whisperflow feature/medimantra branch](https://github.com/r
 | [Technical delivery and operations](technical.md) | Implementation order, data pipelines, rollout, verification, and runbooks |
 | [Implementation status](implementation.md) | What is built, where it lives, test and live verification results, and what remains for the pilot |
 
-Open the [rendered diagram gallery](diagrams/README.md) to view or download all seven SVGs.
-
 ## Current prototype and proposed scope
 
 The current repository uses Next.js for both the interface and server logic. It supports prescription scanning and review, dose reminders while the app is open, a schedule-grounded voice assistant in English, Hindi, and Telugu, and a family dashboard. Voice recognition, model interpretation, and speech synthesis run serially. The baseline includes a share-code access path and can record a model-matched dose without a separate confirmation step. Start from the [prototype README](../../README.md), [voice route](../../app/api/voice/route.ts), [assistant](../../lib/assistant.ts), [schema](../../schema.sql), and [family screen](../../app/family/%5Bcode%5D/page.tsx).

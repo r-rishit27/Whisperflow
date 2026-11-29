@@ -30,7 +30,7 @@ Status as of 29 November 2026: delivery stages 0–3 from the [delivery plan](te
 | --- | --- |
 | Backend acceptance suite (`cd backend && uv run pytest`) | 67 passed. It runs against real PostgreSQL 16 with AGE 1.6.0 and pgvector 0.8.7, plus Redis, using the offline model provider. |
 | Live speech round trip (`uv run python scripts/verify_live.py`) | 10 of 10 tasks correct across English, Hindi, Telugu and Hinglish, using OpenAI TTS, then `gpt-4o-transcribe`, then rules or `gpt-5.4-mini` |
-| Live prescription extraction (synthetic fixture from `scripts/make_prescription.py`) | Every shorthand was read correctly: 1-0-1, OD, TDS, HS, AC and PC. The one true duplicate (Dolo and Crocin are both paracetamol) was flagged. |
+| Live prescription extraction (synthetic prescription fixture) | Every shorthand was read correctly: 1-0-1, OD, TDS, HS, AC and PC. The one true duplicate (Dolo and Crocin are both paracetamol) was flagged. |
 | Live Graph RAG with `text-embedding-3-small` | Correct top source for English, Hindi and Telugu guide questions, with the vector and AGE lanes both active |
 | Load (`scripts/benchmark.py`, 4 API workers, laptop with Docker) | 100 concurrent closed-loop sessions reading Today: p95 853 ms at 168 req/s, with no errors. 10 simultaneous voice turns: p95 328 ms for our own pipeline; provider time is tracked separately. |
 

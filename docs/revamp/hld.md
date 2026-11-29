@@ -2,8 +2,6 @@
 
 ## System architecture
 
-[Open the rendered system architecture SVG](diagrams/system-architecture.svg)
-
 ```mermaid
 flowchart TB
     U["Patient · family · clinician"] --> UI["Next.js web UI<br/>role-aware and accessible"]

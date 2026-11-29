@@ -2,8 +2,6 @@
 
 The [high-level system diagram](hld.md#system-architecture) shows deployment boundaries. These diagrams show what crosses them during a user task.
 
-The [rendered diagram gallery](diagrams/README.md) includes downloadable SVGs for each flow.
-
 ## Voice query, clarification, confirmation, and undo
 
 ```mermaid
